@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #06070d;
+  --color-abyss: #0b0e18;
+  --color-surface: #101524;
+  --color-surface-hover: #151c30;
+  --color-border-subtle: rgba(148, 163, 184, 0.12);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #06070d;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #06070d;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06070d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+    border: 2px solid #06070d;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.45);
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dot-subtle {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Precision glass surface & gradient hairline border */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 22, 38, 0.78) 0%,
+    rgba(10, 13, 24, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 20px 50px -24px rgba(0, 0, 0, 0.75);
+}
+
+.gradient-border-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 22, 38, 0.82) 0%,
+    rgba(10, 13, 24, 0.94) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition:
+    border-color 240ms ease,
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.32),
+    rgba(59, 130, 246, 0.18) 45%,
+    rgba(148, 163, 184, 0.08) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 240ms ease;
+}
+
+.gradient-border-card:hover::before,
+.gradient-border-card:focus-within::before {
+  opacity: 1;
+}
+
+/* Cursor-reactive spotlight overlay */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(124, 58, 237, 0.11),
+    rgba(59, 130, 246, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+/* Native <dialog> modal scroll containment & backdrop (per modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  max-width: min(56rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  margin: auto;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.25rem;
+  background: #0b0e18;
+  color: #e2e8f0;
+  padding: 0;
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.15),
+    0 32px 90px -20px rgba(0, 0, 0, 0.9);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 6, 13, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Accessible post-interaction form validation (:user-invalid / :user-valid) */
+.portfolio-input {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.portfolio-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: rgba(248, 113, 113, 0.72);
+  background-color: rgba(127, 29, 29, 0.14);
+}
+
+.portfolio-input:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(52, 211, 153, 0.52);
+}
+
+.portfolio-error-msg {
+  display: none;
+}
+
+.portfolio-input:is(:user-invalid, .user-invalid-fallback) + .portfolio-error-msg {
+  display: flex;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Clean print layout for /resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+}
