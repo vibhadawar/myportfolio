@@ -1,1 +1,1 @@
-Hi, I'm Vibha Dawar, a B.Tech Information Technology student at IIIT Lucknow with specialization in Competitive Programming, Full-Stack Development, and AI/ML, and a strong focus on problem-solving and building scalable, intelligent applications. 
+Hi, I'm Vibha Dawar, a B.Tech Information Technology student at IIIT Lucknow with specialization in Competitive Programming, Full-Stack Development, and AI/ML, having a strong focus on problem-solving and building scalable, intelligent applications. 
