@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import {
-  ArrowRight,
   Check,
   Code2,
   Copy,
